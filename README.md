@@ -75,3 +75,14 @@ A agregação consolidada apresentou menor mediana nos três cenários. O ganho 
 
 [Amostras originais](benchmarks/resultados.jsonl).
 
+## Validação com dados sintéticos representativos
+
+Cenário de pedidos com 13 colunas, dimensão de clientes, distribuição desigual de chaves e inconsistências controladas. O teste funcional confirma 80 linhas inválidas entre mil, com contagens esperadas por regra, quarentena e bloqueio. O [GitHub Actions](https://github.com/KetlenGeo/data-quality-framework/actions/runs/46540335272) aprovou seis testes e executou os benchmarks básico e ampliado (18 medições cada), no commit `0e3c99a654838e00d28f45d8916fc6fe6d68e862`.
+
+| Registros | Inválidos confirmados | Individual (s) | Consolidada (s) | Redução de tempo |
+| ---: | ---: | ---: | ---: | ---: |
+| 10000 | 800 | 0.853 | 0.222 | 73.9% |
+| 100000 | 8000 | 0.782 | 0.209 | 73.3% |
+| 1000000 | 80000 | 2.766 | 0.757 | 72.6% |
+
+A comparação inclui janela de unicidade, join referencial e oito regras. Ambas as estratégias produziram as contagens esperadas em todas as repetições. A origem estava em cache, Spark 4.0.1 local[2], quatro partições de shuffle configuradas e AQE ativo. As estratégias usam políticas de cache diferentes; os tempos representam as abordagens completas, sem persistência externa. Consulte [metodologia](benchmarks/cenario-pedidos.md) e [medições originais](benchmarks/realistic-results.jsonl).
