@@ -59,4 +59,19 @@ python benchmark.py
 
 O benchmark compara cinco regras com contagens individuais versus agregação consolidada, em 10 mil, 100 mil e 1 milhão de registros. A estratégia consolidada também calcula total e quantidade de linhas inválidas. A origem fica em cache, há verificação de equivalência das contagens, aquecimento e alternância da ordem. São medições locais de Spark, sem leitura ou escrita externa.
 
-Resultados serão incorporados após validação.
+## Resultados do benchmark
+
+Cinco testes funcionais aprovados e 18 medições concluídas no [GitHub Actions](https://github.com/KetlenGeo/data-quality-framework/actions/runs/46539016002), commit `003c5f7e9463458f3e30970b9a433b69c7868a62`.
+
+Spark 4.0.1 em local[2], quatro partições de shuffle configuradas, dados fictícios em cache, cinco regras e três repetições por estratégia.
+
+| Registros | Individual (s) | Consolidada (s) | Redução de tempo |
+| ---: | ---: | ---: | ---: |
+| 10000 | 0.388 | 0.152 | 60.9% |
+| 100000 | 0.244 | 0.104 | 57.3% |
+| 1000000 | 0.258 | 0.239 | 7.4% |
+
+A agregação consolidada apresentou menor mediana nos três cenários. O ganho variou de acordo com o volume. As contagens por regra foram equivalentes; a estratégia consolidada também calcula o total e a quantidade de linhas inválidas. Os resultados refletem este ambiente local e não incluem leitura, escrita externa, validações de unicidade ou joins referenciais. Não implicam ganho universal em clusters.
+
+[Amostras originais](benchmarks/resultados.jsonl).
+
