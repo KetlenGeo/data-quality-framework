@@ -86,3 +86,7 @@ Cenário de pedidos com 13 colunas, dimensão de clientes, distribuição desigu
 | 1000000 | 80000 | 2.766 | 0.757 | 72.6% |
 
 A comparação inclui janela de unicidade, join referencial e oito regras. Ambas as estratégias produziram as contagens esperadas em todas as repetições. A origem estava em cache, Spark 4.0.1 local[2], quatro partições de shuffle configuradas e AQE ativo. As estratégias usam políticas de cache diferentes; os tempos representam as abordagens completas, sem persistência externa. Consulte [metodologia](benchmarks/cenario-pedidos.md) e [medições originais](benchmarks/realistic-results.jsonl).
+
+## Revisão de qualidade de código
+
+A revisão funcional com Ruff e cobertura de testes foi concluída no [GitHub Actions](https://github.com/KetlenGeo/data-quality-framework/actions/runs/46547233310). Cobertura de linhas observada na revisão: 90%. A cobertura não comprova ausência de defeitos. A validação automática executa testes e análise estática em alterações de código; verificações de segurança e benchmarks podem ser acionadas manualmente em Actions. Os resultados históricos permanecem associados aos commits e ambientes originais.
